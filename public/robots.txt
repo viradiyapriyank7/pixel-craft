@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Important pages
+Allow: /portfolio
+Allow: /#contact
+Allow: /#services
+
+# Sitemap
+Sitemap: https://yoursite.com/sitemap.xml

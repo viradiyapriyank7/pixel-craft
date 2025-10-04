@@ -1,0 +1,361 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* PixelCraft Studio Design System - Black, White & Gold Aesthetic
+All colors MUST be HSL for consistent theming.
+*/
+
+@layer base {
+  :root {
+    /* Core Brand Colors */
+    --background: 0 0% 98%;
+    --foreground: 0 0% 8%;
+
+    /* Card & Surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 8%;
+
+    /* Popovers */
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 8%;
+
+    /* Primary - Deep Black */
+    --primary: 0 0% 8%;
+    --primary-foreground: 0 0% 98%;
+
+    /* Secondary - Soft Gray */
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 20%;
+
+    /* Muted Tones */
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 45%;
+
+    /* Gold Accent */
+    --accent: 43 74% 49%;
+    --accent-foreground: 0 0% 8%;
+
+    /* Gold Variations */
+    --gold: 43 74% 49%;
+    --gold-light: 43 74% 65%;
+    --gold-dark: 43 74% 35%;
+
+    /* Interactive States */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Borders & Inputs */
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 43 74% 49%;
+
+    --radius: 0.5rem;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(43 74% 49%) 0%, hsl(43 74% 35%) 100%);
+    --gradient-hero: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.4) 100%);
+    
+    /* Shadows */
+    --shadow-soft: 0 2px 20px rgba(0,0,0,0.1);
+    --shadow-gold: 0 4px 20px rgba(218,165,32,0.2);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', 'Georgia', serif;
+  }
+}
+
+@layer components {
+  /* Gold button variant with glow effect */
+  .btn-gold {
+    @apply bg-gradient-to-r from-gold to-gold-dark text-primary font-medium px-6 py-3 rounded-lg;
+    @apply hover:shadow-lg hover:scale-105 transition-all duration-300;
+    box-shadow: var(--shadow-gold);
+  }
+
+  .btn-gold:hover {
+    box-shadow: 0 0 20px rgba(218,165,32,0.4), 0 4px 20px rgba(218,165,32,0.3);
+  }
+
+  /* Hero section styling */
+  .hero-overlay {
+    background: var(--gradient-hero);
+  }
+
+  /* Fixed animation classes - ensure content is visible by default */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+    opacity: 1; /* Changed from 0 to 1 to ensure visibility */
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+    opacity: 1; /* Changed from 0 to 1 to ensure visibility */
+    transform: translateY(0); /* Changed from translateY(30px) to 0 */
+  }
+
+  .animate-zoom-in {
+    animation: zoomIn 0.3s ease-out forwards;
+    opacity: 1; /* Changed from 0 to 1 to ensure visibility */
+    transform: scale(1); /* Changed from scale(0.8) to 1 */
+  }
+
+  /* Scroll animations with delays - ensure visibility */
+  .animate-delay-100 { animation-delay: 0.1s; }
+  .animate-delay-200 { animation-delay: 0.2s; }
+  .animate-delay-300 { animation-delay: 0.3s; }
+  .animate-delay-400 { animation-delay: 0.4s; }
+  .animate-delay-500 { animation-delay: 0.5s; }
+
+  /* Ensure animate-on-scroll elements are visible by default */
+  .animate-on-scroll {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  /* Force visibility for all animated elements */
+  .animate-fade-in,
+  .animate-slide-up,
+  .animate-zoom-in {
+    opacity: 1 !important;
+    transform: translateY(0) scale(1) !important;
+  }
+
+  /* Portfolio hover effects */
+  .portfolio-overlay {
+    @apply absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-300;
+    @apply flex items-center justify-center;
+  }
+
+  .portfolio-item:hover .portfolio-overlay {
+    @apply opacity-100;
+  }
+
+  /* WhatsApp floating button */
+  .whatsapp-float {
+    @apply fixed bottom-6 right-6 z-50;
+    @apply w-14 h-14 bg-green-500 rounded-full shadow-lg;
+    @apply flex items-center justify-center text-white;
+    @apply hover:bg-green-600 transition-all duration-300;
+    @apply animate-bounce hover:animate-none;
+  }
+
+  /* Lightbox */
+  .lightbox-overlay {
+    @apply fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4;
+    @apply animate-fade-in;
+  }
+
+  .lightbox-content {
+    @apply max-w-4xl max-h-full animate-zoom-in;
+  }
+
+  /* Countdown timer */
+  .countdown-item {
+    @apply bg-primary text-primary-foreground rounded-lg p-3 min-w-16 text-center;
+  }
+}
+
+/* Enhanced Animations and Effects */
+.stats-card {
+  @apply bg-background/50 backdrop-blur-sm border border-border/20 rounded-xl p-6 text-center hover:bg-background/70 transition-all duration-500 hover:scale-105 hover:shadow-xl;
+}
+
+.timeline-item {
+  @apply relative pl-10 pb-12 last:pb-0;
+}
+
+.timeline-item::before {
+  @apply absolute left-0 top-0 w-4 h-4 bg-gold rounded-full border-4 border-background shadow-md;
+  content: '';
+}
+
+.timeline-item::after {
+  @apply absolute left-2 top-4 w-0.5 bg-gradient-to-b from-gold to-gold/30 h-full;
+  content: '';
+}
+
+.timeline-item:last-child::after {
+  display: none;
+}
+
+.marquee {
+  @apply flex animate-scroll whitespace-nowrap;
+}
+
+.marquee-content {
+  @apply flex items-center space-x-12 animate-scroll-infinite;
+}
+
+.floating-element {
+  @apply animate-float;
+}
+
+.glass-card {
+  @apply bg-background/10 backdrop-blur-md border border-white/20 rounded-xl shadow-xl;
+}
+
+.hover-lift {
+  @apply transition-all duration-300 hover:-translate-y-2 hover:shadow-xl;
+}
+
+.gradient-text {
+  @apply bg-gradient-to-r from-gold to-gold-dark bg-clip-text text-transparent;
+}
+
+.reveal-on-scroll {
+  @apply opacity-0 translate-y-8 transition-all duration-700 ease-out;
+}
+
+.reveal-on-scroll.revealed {
+  @apply opacity-100 translate-y-0;
+}
+
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+.stagger-6 { animation-delay: 0.6s; }
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes scroll-infinite {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(var(--gold) / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px hsl(var(--gold) / 0.6);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
